@@ -40,7 +40,6 @@
             padding: 20px;
         }
 
-        /* Hero */
         .hero {
             background: white;
             border-radius: 30px;
@@ -81,7 +80,6 @@
             margin-bottom: 15px;
         }
 
-        /* Tarjetas de información */
         .card-info {
             background: white;
             border-radius: 20px;
@@ -101,7 +99,6 @@
             padding-left: 15px;
         }
 
-        /* Timeline de cargos */
         .timeline-item {
             display: flex;
             margin-bottom: 20px;
@@ -124,7 +121,6 @@
             font-size: 0.9rem;
         }
 
-        /* Propuestas */
         .propuesta-item {
             display: flex;
             gap: 12px;
@@ -138,7 +134,6 @@
             font-size: 1.5rem;
         }
 
-        /* Redes sociales */
         .social-links {
             display: flex;
             justify-content: center;
@@ -164,7 +159,6 @@
             transform: translateY(-2px);
         }
 
-        /* Botón de voto */
         .vote-section {
             background: white;
             border-radius: 20px;
@@ -216,11 +210,10 @@
 </head>
 <body>
     <div class="back-bar">
-        <a href="index.html" class="back-btn">← Volver a todos los candidatos</a>
+        <a href="inddexx.html" class="back-btn">← Volver a todos los candidatos</a>
     </div>
 
     <div class="container">
-        <!-- Hero -->
         <div class="hero">
             <img src="Ana.png" alt="Ana María Fernández" class="hero-photo" onerror="this.src='https://via.placeholder.com/800x350?text=Ana+María+Fernández'">
             <div class="hero-info">
@@ -231,7 +224,6 @@
             </div>
         </div>
 
-        <!-- Biografía -->
         <div class="card-info">
             <div class="card-title">📖 Biografía</div>
             <p style="line-height: 1.6; color: #444;">
@@ -246,7 +238,6 @@
             </p>
         </div>
 
-        <!-- Cargos en gobierno -->
         <div class="card-info">
             <div class="card-title">🏛️ Trayectoria y cargos públicos</div>
             <div class="timeline-item">
@@ -279,7 +270,6 @@
             </div>
         </div>
 
-        <!-- Propuestas -->
         <div class="card-info">
             <div class="card-title">🎯 Propuestas de campaña</div>
             
@@ -324,7 +314,6 @@
             </div>
         </div>
 
-        <!-- Redes sociales -->
         <div class="card-info">
             <div class="card-title">📱 Redes sociales</div>
             <div class="social-links">
@@ -335,7 +324,6 @@
             </div>
         </div>
 
-        <!-- Votación -->
         <div class="vote-section">
             <div class="card-title" style="justify-content: center;">🗳️ Apoya a Ana</div>
             <div class="vote-count" id="anaVotes">0</div>
@@ -343,12 +331,11 @@
             <button class="btn-vote" id="voteBtn">👍 Votar por Ana María Fernández</button>
         </div>
 
-        <!-- QR específico de Ana -->
         <div class="qr-code">
             <p style="margin-bottom: 10px;">🔍 Escanea este QR para ir directamente al perfil de Ana</p>
             <div style="background: #f0e4c8; padding: 15px; display: inline-block; border-radius: 15px;">
                 <p style="font-family: monospace;">URL: pachucadecide.com/ana</p>
-                <p style="margin-top: 10px; font-size: 0.8rem;">[Código QR generado al momento de publicar]</p>
+                <p style="margin-top: 10px; font-size: 0.8rem;">[Código QR generado]</p>
             </div>
         </div>
 
@@ -372,7 +359,7 @@
             const saved = localStorage.getItem('pachucaVotes');
             if (saved) {
                 const votesData = JSON.parse(saved);
-                const anaVotes = votesData['3']; // ID de Ana es 3
+                const anaVotes = votesData['3'];
                 if (anaVotes !== undefined) {
                     document.getElementById('anaVotes').textContent = anaVotes.toLocaleString();
                 }
@@ -394,12 +381,10 @@
             let saved = localStorage.getItem('pachucaVotes');
             let votesData = saved ? JSON.parse(saved) : {};
             
-            // Votos actuales
             let anaActual = votesData['3'] || 10320;
             let pedroActual = votesData['2'] || 15890;
             let pabloActual = votesData['1'] || 12450;
             
-            // Sumar voto a Ana
             anaActual++;
             votesData['3'] = anaActual;
             votesData['2'] = pedroActual;
@@ -413,7 +398,6 @@
         loadVotes();
         document.getElementById('voteBtn').addEventListener('click', votar);
         
-        // Escuchar cambios de votos desde otras pestañas
         window.addEventListener('storage', (e) => {
             if (e.key === 'pachucaVotes') {
                 actualizarMostrador();
