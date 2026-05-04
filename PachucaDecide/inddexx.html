@@ -13,7 +13,7 @@
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #FFD700;  /* AMARILLO YEMA DE HUEVO FUERTE */
+            background: #FFD700;
             min-height: 100vh;
             padding: 20px;
         }
@@ -52,7 +52,7 @@
 
         .candidates-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
             gap: 30px;
             margin-bottom: 40px;
         }
@@ -63,7 +63,6 @@
             overflow: hidden;
             box-shadow: 0 20px 40px rgba(0,0,0,0.15);
             transition: transform 0.3s ease, box-shadow 0.3s ease;
-            cursor: pointer;
             text-decoration: none;
             color: inherit;
             display: block;
@@ -180,6 +179,7 @@
             cursor: pointer;
             transition: all 0.3s;
             color: white;
+            margin-bottom: 15px;
         }
 
         .btn-vote-pri { background: #0a5f3a; }
@@ -190,6 +190,44 @@
 
         .btn-vote-pan { background: #1a3a8a; }
         .btn-vote-pan:hover { background: #122c69; }
+
+        /* QR del candidato */
+        .candidate-qr {
+            background: #f8f8f8;
+            border-radius: 12px;
+            padding: 12px;
+            text-align: center;
+            margin: 10px 0;
+            border: 1px solid #eee;
+        }
+
+        .candidate-qr p {
+            font-size: 0.7rem;
+            color: #666;
+            margin-bottom: 8px;
+        }
+
+        .qr-placeholder {
+            background: #fff;
+            border-radius: 10px;
+            padding: 8px;
+            display: inline-block;
+        }
+
+        .qr-placeholder img {
+            width: 80px;
+            height: 80px;
+            border-radius: 8px;
+        }
+
+        .click-hint {
+            text-align: center;
+            margin-top: 12px;
+            font-size: 0.7rem;
+            color: #999;
+            border-top: 1px solid #eee;
+            padding-top: 10px;
+        }
 
         .chart-container {
             background: white;
@@ -302,17 +340,11 @@
             color: #FFD700;
         }
 
-        .click-hint {
-            text-align: center;
-            margin-top: 8px;
-            font-size: 0.75rem;
-            color: #888;
-        }
-
         @media (max-width: 768px) {
             .header h1 { font-size: 1.8rem; }
             .photo-container { height: 240px; }
             .donut-container { flex-direction: column; }
+            .candidates-grid { grid-template-columns: 1fr; }
         }
 
         .toast {
@@ -366,8 +398,8 @@
         </div>
 
         <div class="qr-info">
-            📱 Escanea el código QR para acceder a esta información<br>
-            <small>Cada candidato tiene su propio QR con su perfil completo</small>
+            📱 Escanea el código QR general para acceder a esta información<br>
+            <small>Cada candidato tiene su propio QR individual en su tarjeta</small>
         </div>
 
         <div class="footer">
@@ -379,6 +411,7 @@
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
     <script>
+        // DATOS DE LOS CANDIDATOS (con sus QR)
         const candidates = [
             {
                 id: 1,
@@ -389,6 +422,7 @@
                 titulo: "Licenciado en Administración Pública",
                 foto: "Pablo.png",
                 pagina: "pablo.html",
+                qrImage: "qr____pablo__pri_.png",
                 votos: 12450
             },
             {
@@ -400,6 +434,7 @@
                 titulo: "Doctor en Ciencias Políticas",
                 foto: "Pedro.png",
                 pagina: "pedro.html",
+                qrImage: "qr____pedro__morena_.png",
                 votos: 15890
             },
             {
@@ -411,6 +446,7 @@
                 titulo: "Maestra en Políticas Públicas",
                 foto: "Ana.png",
                 pagina: "ana.html",
+                qrImage: "qr____ana__pan_.png",
                 votos: 10320
             }
         ];
@@ -480,6 +516,14 @@
                         <button class="btn-vote btn-vote-${candidate.color}" data-id="${candidate.id}" onclick="event.stopPropagation(); event.preventDefault(); votar(${candidate.id})">
                             👍 Votar por este candidato
                         </button>
+                        
+                        <!-- QR del candidato -->
+                        <div class="candidate-qr">
+                            <p><i class="fas fa-qrcode"></i> Escanea para ver perfil completo</p>
+                            <div class="qr-placeholder">
+                                <img src="${candidate.qrImage}" alt="QR ${candidate.nombre}" onerror="this.src='https://placehold.co/80x80/ccc/666?text=QR'">
+                            </div>
+                        </div>
                         
                         <div class="click-hint">👆 Haz clic en la tarjeta para ver perfil completo</div>
                     </div>
