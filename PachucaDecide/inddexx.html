@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Pachuca Decide - Conoce a tus Candidatos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #FFD700;  /* AMARILLO YEMA DE HUEVO FUERTE */
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: #2d2b1f;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            color: #3a371f;
+        }
+
+        .eleccion-badge {
+            background: #2d2b1f;
+            color: #FFD700;
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 50px;
+            margin-top: 15px;
+            font-size: 0.9rem;
+        }
+
+        .candidates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 30px 50px rgba(0,0,0,0.2);
+        }
+
+        .photo-container {
+            width: 100%;
+            height: 280px;
+            overflow: hidden;
+            background: #f0f0f0;
+        }
+
+        .candidate-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .card:hover .candidate-photo {
+            transform: scale(1.05);
+        }
+
+        .party-bar {
+            height: 6px;
+            width: 100%;
+        }
+
+        .pri-bg { background: #0a5f3a; }
+        .morena-bg { background: #8b1e1e; }
+        .pan-bg { background: #1a3a8a; }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .candidate-name {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #2d2b1f;
+        }
+
+        .candidate-title {
+            color: #888;
+            font-size: 0.85rem;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .party-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+            background: #fafaf5;
+            padding: 10px;
+            border-radius: 12px;
+        }
+
+        .party-logo {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .pri-logo { background: #0a5f3a; color: white; }
+        .morena-logo { background: #8b1e1e; color: white; }
+        .pan-logo { background: #1a3a8a; color: white; }
+
+        .party-name {
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        .vote-counter {
+            background: #FFD700;
+            border-radius: 12px;
+            padding: 12px;
+            text-align: center;
+            margin: 15px 0;
+            border: 1px solid #e6c200;
+        }
+
+        .vote-number {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #2d2b1f;
+        }
+
+        .vote-label {
+            font-size: 0.75rem;
+            color: #5c5a4a;
+        }
+
+        .btn-vote {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: white;
+        }
+
+        .btn-vote-pri { background: #0a5f3a; }
+        .btn-vote-pri:hover { background: #084a2d; }
+
+        .btn-vote-morena { background: #8b1e1e; }
+        .btn-vote-morena:hover { background: #6e1818; }
+
+        .btn-vote-pan { background: #1a3a8a; }
+        .btn-vote-pan:hover { background: #122c69; }
+
+        .chart-container {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-top: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .chart-title {
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #2d2b1f;
+        }
+
+        .donut-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .donut-chart {
+            position: relative;
+            width: 220px;
+            height: 220px;
+        }
+
+        .chart-center-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+        }
+
+        .total-votes {
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: #2d2b1f;
+        }
+
+        .legend {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            padding: 8px;
+            border-radius: 10px;
+        }
+
+        .legend-color {
+            width: 24px;
+            height: 24px;
+            border-radius: 4px;
+            margin-right: 12px;
+        }
+
+        .legend-info {
+            flex: 1;
+        }
+
+        .legend-name {
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .legend-percent {
+            font-size: 0.75rem;
+            color: #888;
+        }
+
+        .reset-btn {
+            background: #2d2b1f;
+            color: #FFD700;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+
+        .reset-btn:hover {
+            background: #1f1d15;
+        }
+
+        .footer {
+            text-align: center;
+            color: #3a371f;
+            padding: 20px;
+            font-size: 0.8rem;
+        }
+
+        .qr-info {
+            background: #2d2b1f;
+            border-radius: 15px;
+            padding: 15px;
+            margin-top: 20px;
+            text-align: center;
+            color: #FFD700;
+        }
+
+        .click-hint {
+            text-align: center;
+            margin-top: 8px;
+            font-size: 0.75rem;
+            color: #888;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 { font-size: 1.8rem; }
+            .photo-container { height: 240px; }
+            .donut-container { flex-direction: column; }
+        }
+
+        .toast {
+            visibility: hidden;
+            min-width: 250px;
+            background-color: #2d2b1f;
+            color: #FFD700;
+            text-align: center;
+            border-radius: 50px;
+            padding: 12px;
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .toast.show {
+            visibility: visible;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🗳️ Pachuca Decide</h1>
+            <p>Conoce a los candidatos y participa en la votación ciudadana</p>
+            <div class="eleccion-badge">📅 Elecciones Hidalgo 2026 | Pachuca</div>
+        </div>
+
+        <div class="candidates-grid" id="candidatesGrid"></div>
+
+        <div class="chart-container">
+            <div class="chart-title">📊 Resultados de la Votación Ciudadana</div>
+            <div class="donut-container">
+                <div class="donut-chart">
+                    <canvas id="votesChart" width="220" height="220"></canvas>
+                    <div class="chart-center-text">
+                        <div class="total-votes" id="totalVotes">0</div>
+                        <div class="total-label" style="font-size: 0.7rem;">votos</div>
+                    </div>
+                </div>
+                <div class="legend" id="legend"></div>
+            </div>
+            <div style="text-align: center;">
+                <button class="reset-btn" id="resetBtn">🔄 Reiniciar votación</button>
+            </div>
+        </div>
+
+        <div class="qr-info">
+            📱 Escanea el código QR para acceder a esta información<br>
+            <small>Cada candidato tiene su propio QR con su perfil completo</small>
+        </div>
+
+        <div class="footer">
+            <p>© 2026 Pachuca Decide - Votación ciudadana con fines informativos</p>
+        </div>
+    </div>
+
+    <div id="toast" class="toast">✅ ¡Voto registrado!</div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script>
+        const candidates = [
+            {
+                id: 1,
+                nombre: "Pablo Hernández Ramírez",
+                partido: "PRI",
+                color: "pri",
+                colorHex: "#0a5f3a",
+                titulo: "Licenciado en Administración Pública",
+                foto: "Pablo.png",
+                pagina: "pablo.html",
+                votos: 12450
+            },
+            {
+                id: 2,
+                nombre: "Pedro Gutiérrez López",
+                partido: "MORENA",
+                color: "morena",
+                colorHex: "#8b1e1e",
+                titulo: "Doctor en Ciencias Políticas",
+                foto: "Pedro.png",
+                pagina: "pedro.html",
+                votos: 15890
+            },
+            {
+                id: 3,
+                nombre: "Ana María Fernández Soto",
+                partido: "PAN",
+                color: "pan",
+                colorHex: "#1a3a8a",
+                titulo: "Maestra en Políticas Públicas",
+                foto: "Ana.png",
+                pagina: "ana.html",
+                votos: 10320
+            }
+        ];
+
+        const colorMap = {
+            pri: { bg: "#0a5f3a", logo: "PRI" },
+            morena: { bg: "#8b1e1e", logo: "MORENA" },
+            pan: { bg: "#1a3a8a", logo: "PAN" }
+        };
+
+        let chart = null;
+
+        function saveVotes() {
+            const votesData = {};
+            candidates.forEach(c => { votesData[c.id] = c.votos; });
+            localStorage.setItem('pachucaVotes', JSON.stringify(votesData));
+        }
+
+        function loadVotes() {
+            const saved = localStorage.getItem('pachucaVotes');
+            if (saved) {
+                const votesData = JSON.parse(saved);
+                candidates.forEach(c => {
+                    if (votesData[c.id] !== undefined) c.votos = votesData[c.id];
+                });
+            }
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.className = "toast show";
+            setTimeout(() => { toast.className = "toast"; }, 2000);
+        }
+
+        function renderCandidates() {
+            const grid = document.getElementById('candidatesGrid');
+            grid.innerHTML = '';
+
+            candidates.forEach(candidate => {
+                const colorInfo = colorMap[candidate.color];
+                const card = document.createElement('a');
+                card.href = candidate.pagina;
+                card.className = 'card';
+                
+                card.innerHTML = `
+                    <div class="party-bar ${candidate.color}-bg"></div>
+                    <div class="photo-container">
+                        <img src="${candidate.foto}" alt="${candidate.nombre}" class="candidate-photo" onerror="this.src='https://via.placeholder.com/400x300?text=Sin+Foto'">
+                    </div>
+                    <div class="card-content">
+                        <h2 class="candidate-name">${candidate.nombre}</h2>
+                        <div class="candidate-title">${candidate.titulo}</div>
+                        
+                        <div class="party-info">
+                            <div class="party-logo ${candidate.color}-logo">${colorInfo.logo}</div>
+                            <div>
+                                <div class="party-name">${candidate.partido}</div>
+                            </div>
+                        </div>
+                        
+                        <div class="vote-counter">
+                            <div class="vote-number" id="votes-${candidate.id}">${candidate.votos.toLocaleString()}</div>
+                            <div class="vote-label">🗳️ votos registrados</div>
+                        </div>
+                        
+                        <button class="btn-vote btn-vote-${candidate.color}" data-id="${candidate.id}" onclick="event.stopPropagation(); event.preventDefault(); votar(${candidate.id})">
+                            👍 Votar por este candidato
+                        </button>
+                        
+                        <div class="click-hint">👆 Haz clic en la tarjeta para ver perfil completo</div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function votar(id) {
+            const candidate = candidates.find(c => c.id === id);
+            candidate.votos++;
+            saveVotes();
+            document.getElementById(`votes-${id}`).textContent = candidate.votos.toLocaleString();
+            updateChart();
+            showToast(`✅ ¡Votaste por ${candidate.nombre.split(' ')[0]}!`);
+        }
+
+        function updateChart() {
+            const total = candidates.reduce((sum, c) => sum + c.votos, 0);
+            document.getElementById('totalVotes').textContent = total.toLocaleString();
+            
+            if (chart) chart.destroy();
+            
+            const ctx = document.getElementById('votesChart').getContext('2d');
+            
+            chart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: candidates.map(c => c.nombre.split(' ')[0]),
+                    datasets: [{
+                        data: candidates.map(c => c.votos),
+                        backgroundColor: ['#FFD700', '#FFD700', '#FFD700'],
+                        borderColor: '#cca300',
+                        borderWidth: 3,
+                        hoverOffset: 10,
+                        cutout: '65%',
+                        spacing: 3
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const total = candidates.reduce((sum, c) => sum + c.votos, 0);
+                                    const percent = total === 0 ? 0 : ((context.raw / total) * 100).toFixed(1);
+                                    return `${context.label}: ${context.raw.toLocaleString()} votos (${percent}%)`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+            
+            updateLegend(total);
+        }
+
+        function updateLegend(total) {
+            const legendDiv = document.getElementById('legend');
+            legendDiv.innerHTML = '';
+            
+            candidates.forEach(candidate => {
+                const percent = total === 0 ? 0 : ((candidate.votos / total) * 100).toFixed(1);
+                const item = document.createElement('div');
+                item.className = 'legend-item';
+                item.innerHTML = `
+                    <div class="legend-color" style="background: ${candidate.colorHex}"></div>
+                    <div class="legend-info">
+                        <div class="legend-name">${candidate.nombre}</div>
+                        <div class="legend-percent">${percent}% de los votos</div>
+                    </div>
+                    <div style="font-weight: bold;">${candidate.votos.toLocaleString()}</div>
+                `;
+                legendDiv.appendChild(item);
+            });
+        }
+
+        function resetVotes() {
+            if (confirm('¿Reiniciar votación? Se perderán todos los votos.')) {
+                candidates[0].votos = 12450;
+                candidates[1].votos = 15890;
+                candidates[2].votos = 10320;
+                saveVotes();
+                candidates.forEach(c => {
+                    const el = document.getElementById(`votes-${c.id}`);
+                    if (el) el.textContent = c.votos.toLocaleString();
+                });
+                updateChart();
+                showToast('🔄 Votación reiniciada');
+            }
+        }
+
+        loadVotes();
+        renderCandidates();
+        updateChart();
+        document.getElementById('resetBtn').addEventListener('click', resetVotes);
+    </script>
+</body>
+</html>

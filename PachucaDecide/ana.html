@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ana María Fernández - Candidata PAN | Pachuca Decide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #fdf8e7;
+            min-height: 100vh;
+        }
+
+        .back-bar {
+            background: #1a3a8a;
+            padding: 15px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .back-btn {
+            color: white;
+            text-decoration: none;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Hero */
+        .hero {
+            background: white;
+            border-radius: 30px;
+            overflow: hidden;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .hero-photo {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+        }
+
+        .hero-info {
+            padding: 25px;
+            text-align: center;
+        }
+
+        .hero-name {
+            font-size: 2rem;
+            color: #1a3a8a;
+            margin-bottom: 5px;
+        }
+
+        .hero-title {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .party-badge {
+            background: #1a3a8a;
+            color: white;
+            display: inline-block;
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        /* Tarjetas de información */
+        .card-info {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            color: #1a3a8a;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-left: 4px solid #1a3a8a;
+            padding-left: 15px;
+        }
+
+        /* Timeline de cargos */
+        .timeline-item {
+            display: flex;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .timeline-year {
+            min-width: 100px;
+            font-weight: bold;
+            color: #1a3a8a;
+        }
+
+        .timeline-content h4 {
+            margin-bottom: 5px;
+        }
+
+        .timeline-content p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Propuestas */
+        .propuesta-item {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 15px;
+            padding: 12px;
+            background: #f8f6f0;
+            border-radius: 12px;
+        }
+
+        .propuesta-icon {
+            font-size: 1.5rem;
+        }
+
+        /* Redes sociales */
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: #f0e4c8;
+            border-radius: 50px;
+            text-decoration: none;
+            color: #2d2b1f;
+            transition: all 0.3s;
+        }
+
+        .social-link:hover {
+            background: #1a3a8a;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Botón de voto */
+        .vote-section {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .vote-count {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #1a3a8a;
+        }
+
+        .btn-vote {
+            background: #1a3a8a;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: all 0.3s;
+        }
+
+        .btn-vote:hover {
+            background: #122c69;
+            transform: scale(1.02);
+        }
+
+        .qr-code {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            background: white;
+            border-radius: 20px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px;
+            color: #888;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="back-bar">
+        <a href="index.html" class="back-btn">← Volver a todos los candidatos</a>
+    </div>
+
+    <div class="container">
+        <!-- Hero -->
+        <div class="hero">
+            <img src="Ana.png" alt="Ana María Fernández" class="hero-photo" onerror="this.src='https://via.placeholder.com/800x350?text=Ana+María+Fernández'">
+            <div class="hero-info">
+                <div class="party-badge">🇲🇽 Partido Acción Nacional (PAN)</div>
+                <h1 class="hero-name">Ana María Fernández Soto</h1>
+                <p class="hero-title">Maestra en Políticas Públicas | Candidata a la Gubernatura de Hidalgo 2026</p>
+                <p><strong>Lema:</strong> "Hidalgo diferente, Hidalgo contigo"</p>
+            </div>
+        </div>
+
+        <!-- Biografía -->
+        <div class="card-info">
+            <div class="card-title">📖 Biografía</div>
+            <p style="line-height: 1.6; color: #444;">
+                Ana María Fernández Soto nació en Pachuca, Hidalgo, en 1982. Es hija de una familia de comerciantes locales. 
+                Desde joven mostró interés por el servicio público, participando en proyectos comunitarios en zonas marginadas 
+                de la capital hidalguense. Estudió Derecho en la Universidad Iberoamericana y posteriormente obtuvo una Maestría 
+                en Políticas Públicas por el CIDE, con especialidad en Desarrollo Municipal. 
+                <br><br>
+                Su carrera política comenzó como asesora ciudadana, luego como regidora en Pachuca (2016-2020), donde impulsó 
+                iniciativas de transparencia y participación ciudadana. Ha trabajado como consultora internacional para la 
+                OCDE en temas de gobierno abierto y actualmente es directora de una ONG que promueve la rendición de cuentas en Hidalgo.
+            </p>
+        </div>
+
+        <!-- Cargos en gobierno -->
+        <div class="card-info">
+            <div class="card-title">🏛️ Trayectoria y cargos públicos</div>
+            <div class="timeline-item">
+                <div class="timeline-year">2016 - 2020</div>
+                <div class="timeline-content">
+                    <h4>Regidora de Pachuca</h4>
+                    <p>Comisiones de Transparencia, Participación Ciudadana y Desarrollo Social. Impulsó el primer portal de datos abiertos del municipio.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">2021 - 2023</div>
+                <div class="timeline-content">
+                    <h4>Coordinadora de Proyectos Sociales - SEDESO Hidalgo</h4>
+                    <p>Implementó programas de apoyo a mujeres emprendedoras y jóvenes en situación vulnerable. Más de 5,000 beneficiarios.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">2024 - 2025</div>
+                <div class="timeline-content">
+                    <h4>Consultora en Gobierno Abierto - OCDE</h4>
+                    <p>Asesoró a 12 municipios mexicanos en estrategias de transparencia y participación ciudadana.</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-year">2025 - Actualidad</div>
+                <div class="timeline-content">
+                    <h4>Directora de "Hidalgo Transparente" (ONG)</h4>
+                    <p>Organización ciudadana enfocada en la vigilancia del gasto público y la rendición de cuentas.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Propuestas -->
+        <div class="card-info">
+            <div class="card-title">🎯 Propuestas de campaña</div>
+            
+            <div class="propuesta-item">
+                <div class="propuesta-icon">🚓</div>
+                <div>
+                    <strong>Plan Integral de Seguridad</strong>
+                    <p style="color: #666; margin-top: 5px;">Fortalecimiento de la policía estatal, coordinación con municipios y creación de un sistema de alerta ciudadana.</p>
+                </div>
+            </div>
+            
+            <div class="propuesta-item">
+                <div class="propuesta-icon">🏥</div>
+                <div>
+                    <strong>Red de Hospitales de Especialidad</strong>
+                    <p style="color: #666; margin-top: 5px;">Construcción de 3 nuevos hospitales en la Sierra, Huasteca y Valle del Mezquital. Equipamiento del Hospital General de Pachuca.</p>
+                </div>
+            </div>
+            
+            <div class="propuesta-item">
+                <div class="propuesta-icon">🚲</div>
+                <div>
+                    <strong>Movilidad Sustentable</strong>
+                    <p style="color: #666; margin-top: 5px;">Red de ciclovías en Pachuca, Tulancingo y Tula. Transporte público eléctrico con tarifa preferencial para estudiantes.</p>
+                </div>
+            </div>
+            
+            <div class="propuesta-item">
+                <div class="propuesta-icon">💼</div>
+                <div>
+                    <strong>Apoyo a Emprendedores</strong>
+                    <p style="color: #666; margin-top: 5px;">Créditos blandos para pequeñas y medianas empresas. Creación de 5 incubadoras de negocios en el estado.</p>
+                </div>
+            </div>
+            
+            <div class="propuesta-item">
+                <div class="propuesta-icon">👩‍⚖️</div>
+                <div>
+                    <strong>Centro de Justicia para Mujeres</strong>
+                    <p style="color: #666; margin-top: 5px;">Atención integral a víctimas de violencia de género, con asesoría legal y psicológica gratuita.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Redes sociales -->
+        <div class="card-info">
+            <div class="card-title">📱 Redes sociales</div>
+            <div class="social-links">
+                <a href="#" class="social-link">🐦 Twitter/X: @AnaMariaPAN</a>
+                <a href="#" class="social-link">📘 Facebook: AnaMariaFernandezPAN</a>
+                <a href="#" class="social-link">📸 Instagram: @AnaMariaFdz</a>
+                <a href="#" class="social-link">💼 LinkedIn: Ana María Fernández</a>
+            </div>
+        </div>
+
+        <!-- Votación -->
+        <div class="vote-section">
+            <div class="card-title" style="justify-content: center;">🗳️ Apoya a Ana</div>
+            <div class="vote-count" id="anaVotes">0</div>
+            <p>votos ciudadanos</p>
+            <button class="btn-vote" id="voteBtn">👍 Votar por Ana María Fernández</button>
+        </div>
+
+        <!-- QR específico de Ana -->
+        <div class="qr-code">
+            <p style="margin-bottom: 10px;">🔍 Escanea este QR para ir directamente al perfil de Ana</p>
+            <div style="background: #f0e4c8; padding: 15px; display: inline-block; border-radius: 15px;">
+                <p style="font-family: monospace;">URL: pachucadecide.com/ana</p>
+                <p style="margin-top: 10px; font-size: 0.8rem;">[Código QR generado al momento de publicar]</p>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>© 2026 Pachuca Decide - Información ciudadana transparente</p>
+            <p>🔍 Esta página es el perfil oficial de Ana María Fernández para las elecciones Hidalgo 2026</p>
+        </div>
+    </div>
+
+    <div id="toast" style="visibility: hidden; position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); background: #2d2b1f; color: white; padding: 12px 24px; border-radius: 50px; z-index: 1000;">✅ ¡Voto registrado!</div>
+
+    <script>
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.style.visibility = 'visible';
+            setTimeout(() => { toast.style.visibility = 'hidden'; }, 2000);
+        }
+
+        function loadVotes() {
+            const saved = localStorage.getItem('pachucaVotes');
+            if (saved) {
+                const votesData = JSON.parse(saved);
+                const anaVotes = votesData['3']; // ID de Ana es 3
+                if (anaVotes !== undefined) {
+                    document.getElementById('anaVotes').textContent = anaVotes.toLocaleString();
+                }
+            } else {
+                document.getElementById('anaVotes').textContent = '10,320';
+            }
+        }
+
+        function actualizarMostrador() {
+            const saved = localStorage.getItem('pachucaVotes');
+            if (saved) {
+                const votesData = JSON.parse(saved);
+                const anaVotes = votesData['3'] || 10320;
+                document.getElementById('anaVotes').textContent = anaVotes.toLocaleString();
+            }
+        }
+
+        function votar() {
+            let saved = localStorage.getItem('pachucaVotes');
+            let votesData = saved ? JSON.parse(saved) : {};
+            
+            // Votos actuales
+            let anaActual = votesData['3'] || 10320;
+            let pedroActual = votesData['2'] || 15890;
+            let pabloActual = votesData['1'] || 12450;
+            
+            // Sumar voto a Ana
+            anaActual++;
+            votesData['3'] = anaActual;
+            votesData['2'] = pedroActual;
+            votesData['1'] = pabloActual;
+            
+            localStorage.setItem('pachucaVotes', JSON.stringify(votesData));
+            actualizarMostrador();
+            showToast('✅ ¡Gracias por votar por Ana!');
+        }
+
+        loadVotes();
+        document.getElementById('voteBtn').addEventListener('click', votar);
+        
+        // Escuchar cambios de votos desde otras pestañas
+        window.addEventListener('storage', (e) => {
+            if (e.key === 'pachucaVotes') {
+                actualizarMostrador();
+            }
+        });
+    </script>
+</body>
+</html>
