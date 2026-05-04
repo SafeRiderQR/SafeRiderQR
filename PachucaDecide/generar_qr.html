@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Generador QR - PachucaDecide</title>
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs2-fix/qrcode.min.js"></script>
+    <style>
+        body {
+            background: #FFD700;
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 24px;
+            padding: 30px;
+            text-align: center;
+        }
+        .qr-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            margin: 20px 0;
+        }
+        .qr-item {
+            background: #f5f5f5;
+            border-radius: 16px;
+            padding: 16px;
+            text-align: center;
+        }
+        .qr-item h3 {
+            margin-bottom: 12px;
+            color: #1a2a2a;
+        }
+        .qr-code {
+            display: flex;
+            justify-content: center;
+            margin: 10px 0;
+        }
+        .btn-download {
+            background: #00A86B;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 30px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        .btn-download:hover {
+            background: #008455;
+        }
+        h1 {
+            color: #1a2a2a;
+            margin-bottom: 8px;
+        }
+        .sub {
+            color: #6a7a7a;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🗳️ PachucaDecide</h1>
+        <p class="sub">Códigos QR para cada candidato y el general</p>
+        
+        <div class="qr-grid" id="qrGrid"></div>
+        
+        <p style="margin-top: 20px; font-size: 12px; color: #888;">
+            💾 Haz clic en "Descargar" para guardar cada QR.<br>
+            📱 Escanea con tu celular para probar.
+        </p>
+    </div>
+
+    <script>
+        // Las URLs que necesitas
+        const qrs = [
+            { nombre: "📱 General", url: "https://saferiderqr.github.io/PachucaDecide/inddexx.html", color: "#2d2b1f" },
+            { nombre: "🟢 Pablo (PRI)", url: "https://saferiderqr.github.io/PachucaDecide/pablo.html", color: "#0a5f3a" },
+            { nombre: "🔴 Pedro (MORENA)", url: "https://saferiderqr.github.io/PachucaDecide/pedro.html", color: "#8b1e1e" },
+            { nombre: "🔵 Ana (PAN)", url: "https://saferiderqr.github.io/PachucaDecide/ana.html", color: "#1a3a8a" }
+        ];
+
+        const grid = document.getElementById('qrGrid');
+
+        qrs.forEach((qr, index) => {
+            const item = document.createElement('div');
+            item.className = 'qr-item';
+            
+            // Crear contenedor para el QR
+            const qrDiv = document.createElement('div');
+            qrDiv.className = 'qr-code';
+            qrDiv.id = `qr-${index}`;
+            
+            // Crear botón de descarga
+            const btn = document.createElement('button');
+            btn.className = 'btn-download';
+            btn.innerHTML = '⬇️ Descargar PNG';
+            
+            item.innerHTML = `<h3>${qr.nombre}</h3>`;
+            item.appendChild(qrDiv);
+            item.appendChild(btn);
+            grid.appendChild(item);
+            
+            // Generar QR
+            new QRCode(qrDiv, {
+                text: qr.url,
+                width: 150,
+                height: 150,
+                colorDark: qr.color,
+                colorLight: "#ffffff",
+                correctLevel: QRCode.CorrectLevel.M
+            });
+            
+            // Función de descarga
+            btn.addEventListener('click', () => {
+                const canvas = qrDiv.querySelector('canvas');
+                if (canvas) {
+                    const link = document.createElement('a');
+                    let nombreArchivo = qr.nombre.toLowerCase().replace(/[^a-z0-9]/g, '_');
+                    link.download = `qr_${nombreArchivo}.png`;
+                    link.href = canvas.toDataURL('image/png');
+                    link.click();
+                } else {
+                    alert('Espera a que el QR se genere completamente');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
